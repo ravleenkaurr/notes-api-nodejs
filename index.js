@@ -36,7 +36,7 @@ const myUrl = url.parse(req.url, true);
 
             case '/addnotes':
                 if(!myUrl.query.addnotes) {
-                    res.end("Error: Please provide a note.");
+                 return res.end("Error: Please provide a note.");
                 }
             fs.appendFile("notes.txt", myUrl.query.addnotes + "\n", (err) => {
                 if(err) res.end("Error! Notes could not be saved.");
@@ -62,6 +62,7 @@ const myUrl = url.parse(req.url, true);
                         res.end("Notes deleted!");
                     });
                 });
+                break;
 
             case '/deleteAll':
                 fs.unlink("notes.txt", (err) => {
