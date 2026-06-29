@@ -62,6 +62,7 @@ const myUrl = url.parse(req.url, true);
                         res.end("Notes deleted!");
                     });
                 });
+                break;
 
             case '/deleteAll':
                 fs.unlink("notes.txt", (err) => {
